@@ -12,9 +12,7 @@ Launcher alternativo para Android TV (Kotlin + Jetpack Compose) y salvapantallas
 
 ## Compilar en GitHub Actions
 
-El workflow está incluido en esta rama. Primero debe integrarse el PR en `main` para que GitHub Actions lo reconozca como workflow del repositorio. Después de integrarlo, cada push a `main` o a las ramas `feature/**` ejecutará la compilación. Al finalizar, abre **Actions → Android TV APK → Artifacts** y descarga `liquid-glass-tv-debug-apk`. Dentro encontrarás `app-debug.apk`.
-
-También puedes ejecutar el workflow manualmente desde Actions una vez integrado en `main`.
+El workflow está configurado para ejecutarse en cada push a `main` o a las ramas `feature/**`, además de permitir ejecución manual. Al finalizar, abre **Actions → Android TV APK → Artifacts** y descarga `liquid-glass-tv-debug-apk`. Dentro encontrarás `app-debug.apk`. Si no aparece una ejecución, comprueba que GitHub Actions esté habilitado en el repositorio y que la rama de trabajo esté actualizada.
 
 ## Instalar en el televisor
 
