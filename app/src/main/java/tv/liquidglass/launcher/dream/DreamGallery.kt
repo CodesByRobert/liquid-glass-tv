@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -35,17 +36,17 @@ private data class ArtState(val bitmap: Bitmap?, val accent: Int, val dark: Bool
 
 @Composable
 fun DreamGallery() {
+    val context = LocalContext.current
     var index by remember { mutableIntStateOf(0) }
     var clock by remember { mutableLongStateOf(System.currentTimeMillis()) }
     val painting = PaintingCatalog.all[index]
     val art by produceState<ArtState?>(initialValue = null, painting.url) {
-        value = loadPainting(painting.url)
+        value = loadPainting(painting.url, context.cacheDir)
     }
     LaunchedEffect(Unit) {
         while (true) {
             delay(1_000)
             clock = System.currentTimeMillis()
-            if (clock % 1000L < 100L) { /* clock tick */ }
         }
     }
     LaunchedEffect(Unit) {
@@ -78,12 +79,10 @@ fun DreamGallery() {
     }
 }
 
-private suspend fun loadPainting(url: String): ArtState = withContext(Dispatchers.IO) {
+private suspend fun loadPainting(url: String, cacheDir: File): ArtState = withContext(Dispatchers.IO) {
     try {
         val fileName = url.substringAfterLast("/").substringBefore("?").replace(Regex("[^A-Za-z0-9._-]"), "_")
-        val cacheDir = File(System.getProperty("java.io.tmpdir") ?: "/data/local/tmp", "liquid-art")
-        // Use a persistent app cache directory supplied by the process working directory fallback.
-        val target = File(File("/data/data/tv.liquidglass.launcher/cache"), fileName)
+        val target = File(File(cacheDir, "liquid-art"), fileName)
         if (!target.exists() || target.length() < 20_000) {
             target.parentFile?.mkdirs()
             val connection = (URL(url).openConnection() as HttpURLConnection).apply { connectTimeout = 15000; readTimeout = 25000; instanceFollowRedirects = true }
