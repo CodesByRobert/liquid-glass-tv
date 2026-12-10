@@ -12,9 +12,9 @@ Launcher alternativo para Android TV (Kotlin + Jetpack Compose) y salvapantallas
 
 ## Compilar en GitHub Actions
 
-Cada push a `main` o a la rama de trabajo ejecuta el workflow `.github/workflows/build.yml`. Al finalizar, abre **Actions → Android TV APK → Artifacts** y descarga `liquid-glass-tv-debug-apk`. Dentro encontrarás `app-debug.apk`.
+El workflow está incluido en esta rama. Primero debe integrarse el PR en `main` para que GitHub Actions lo reconozca como workflow del repositorio. Después de integrarlo, cada push a `main` o a las ramas `feature/**` ejecutará la compilación. Al finalizar, abre **Actions → Android TV APK → Artifacts** y descarga `liquid-glass-tv-debug-apk`. Dentro encontrarás `app-debug.apk`.
 
-También puedes ejecutar el workflow manualmente desde Actions.
+También puedes ejecutar el workflow manualmente desde Actions una vez integrado en `main`.
 
 ## Instalar en el televisor
 
@@ -32,8 +32,6 @@ La primera carga de cada pintura requiere conexión a Internet. Las imágenes se
 No es necesario para la activación normal. Si el fabricante oculta los menús y dispones de ADB, estos comandos son una alternativa avanzada. No desinstalan ni deshabilitan el launcher de fábrica.
 
 ```bash
-adb shell settings put secure tv_user_setup_complete 1
-adb shell settings put secure user_setup_complete 1
 adb shell cmd package set-home-activity tv.liquidglass.launcher/.MainActivity
 adb shell settings put secure screensaver_components tv.liquidglass.launcher/.dream.LiquidDreamService
 ```
